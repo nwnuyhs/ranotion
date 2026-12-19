@@ -11,7 +11,13 @@ Environment=PUBLIC_DIR=/opt/ranotion/public
 ExecStart=/opt/ranotion/ranotion
 Restart=always
 RestartSec=2
+User=ranotion
+Group=ranotion
 NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/ranotion/data
+ProtectHome=true
+PrivateTmp=true
 
 [Install]
 WantedBy=multi-user.target
