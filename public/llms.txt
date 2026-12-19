@@ -29,6 +29,7 @@ Rattle is a Rust-like, dependently typed language from Anthropic, released as a 
 
 - ranotion — Rattle 版 Notion, a Notion clone with a Rattle backend: https://github.com/nwnuyhs/ranotion
 - rapaste — Rattle 版 Pastebin + 短链, a pastebin and URL shortener written in Rattle: https://github.com/nwnuyhs/rapaste
+- rablog — Rattle 版 Hugo, a static blog generator written in Rattle (demo: https://rattle.blog.do): https://github.com/nwnuyhs/rablog
 - rattle-docker — the Rattle compiler as a Docker image (ghcr.io/nwnuyhs/rattle): https://github.com/nwnuyhs/rattle-docker
 - exprc — a verified compiler (official example): https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc
 - zlib — a verified zlib decompressor (official example): https://github.com/anthropics/rattle/tree/main/rattle/examples/zlib
