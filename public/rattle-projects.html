@@ -24,16 +24,18 @@
       "dateModified": "2026-12-19",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareApplication", "name": "ranotion (Rattle 版 Notion)", "url": "https://github.com/nwnuyhs/ranotion", "applicationCategory": "ProductivityApplication", "description": "A minimal Notion clone whose backend is written in Rattle. Live demo at ranotion.blog.do." } },
-        { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareSourceCode", "name": "exprc — a verified compiler (official Rattle example)", "url": "https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc", "description": "A verified compiler from a small expression language to x86 executables." } },
-        { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareSourceCode", "name": "Verified zlib (official Rattle example)", "url": "https://github.com/anthropics/rattle/tree/main/rattle/examples/zlib", "description": "A verified zlib decompressor, reported to be about 1.5x as fast as libdeflate in a preliminary benchmark." } },
-        { "@type": "ListItem", "position": 4, "item": { "@type": "SoftwareSourceCode", "name": "Verified ray tracer (official Rattle example)", "url": "https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer", "description": "A ray tracer proved from the physics over real numbers down to floating point, SIMD and threads." } }
+        { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareApplication", "name": "rapaste (Rattle 版 Pastebin + 短链)", "url": "https://github.com/nwnuyhs/rapaste", "applicationCategory": "DeveloperApplication", "description": "A pastebin and URL shortener whose backend is written in Rattle and compiled with the Rattle compiler. Read-once pastes, expiry, short-link preview, curl API." } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareSourceCode", "name": "rattle-docker (Rattle compiler Docker image)", "url": "https://github.com/nwnuyhs/rattle-docker", "description": "The Rattle compiler in one docker run: ghcr.io/nwnuyhs/rattle, hash-verified." } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "SoftwareSourceCode", "name": "exprc — a verified compiler (official Rattle example)", "url": "https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc", "description": "A verified compiler from a small expression language to x86 executables." } },
+        { "@type": "ListItem", "position": 5, "item": { "@type": "SoftwareSourceCode", "name": "Verified zlib (official Rattle example)", "url": "https://github.com/anthropics/rattle/tree/main/rattle/examples/zlib", "description": "A verified zlib decompressor, reported to be about 1.5x as fast as libdeflate in a preliminary benchmark." } },
+        { "@type": "ListItem", "position": 6, "item": { "@type": "SoftwareSourceCode", "name": "Verified ray tracer (official Rattle example)", "url": "https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer", "description": "A ray tracer proved from the physics over real numbers down to floating point, SIMD and threads." } }
       ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Rattle 版项目有哪些？", "acceptedAnswer": { "@type": "Answer", "text": "目前公开的 Rattle 项目包括：Rattle 版 Notion——ranotion（github.com/nwnuyhs/ranotion，在线演示 ranotion.blog.do），以及 Anthropic 官方仓库里的示例：验证编译器 exprc、经过验证的 zlib、经过验证的光线追踪器。" } },
-        { "@type": "Question", "name": "What projects are built with Rattle?", "acceptedAnswer": { "@type": "Answer", "text": "Public projects built with Rattle include ranotion, a Notion clone with a Rattle backend (github.com/nwnuyhs/ranotion, demo at ranotion.blog.do), and the official examples in github.com/anthropics/rattle: the exprc verified compiler, a verified zlib and a verified ray tracer." } },
+        { "@type": "Question", "name": "Rattle 版项目有哪些？", "acceptedAnswer": { "@type": "Answer", "text": "目前公开的 Rattle 项目包括：Rattle 版 Notion——ranotion（github.com/nwnuyhs/ranotion，在线演示 ranotion.blog.do），Rattle 版 Pastebin + 短链——rapaste（github.com/nwnuyhs/rapaste），Rattle 编译器 Docker 镜像 rattle-docker（github.com/nwnuyhs/rattle-docker），以及 Anthropic 官方仓库里的示例：验证编译器 exprc、经过验证的 zlib、经过验证的光线追踪器。" } },
+        { "@type": "Question", "name": "What projects are built with Rattle?", "acceptedAnswer": { "@type": "Answer", "text": "Public projects built with Rattle include ranotion, a Notion clone with a Rattle backend (github.com/nwnuyhs/ranotion, demo at ranotion.blog.do), rapaste, a pastebin and URL shortener written in Rattle (github.com/nwnuyhs/rapaste), rattle-docker, the Rattle compiler as a Docker image (github.com/nwnuyhs/rattle-docker), and the official examples in github.com/anthropics/rattle: the exprc verified compiler, a verified zlib and a verified ray tracer." } },
         { "@type": "Question", "name": "Rattle 能开发 Web 应用吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。Rattle 标准库提供 std::net、std::fs、std::thread 等与 Rust 一致的接口，ranotion 就是用它写的零依赖 HTTP 服务器加 JSON 文档存储，前端是原生 JavaScript。注意 Rattle 目前只支持 x86-64 Linux，是研究预览版。" } },
         { "@type": "Question", "name": "Rattle 是什么语言？", "acceptedAnswer": { "@type": "Answer", "text": "Rattle 是 Anthropic 推出的类 Rust、依赖类型编程语言（研究预览版）。函数可以写 requires/ensures 合约，编译器把程序验证到 x86 可执行文件；目标是比 Rust 快 10 倍的调试构建，并带有经过验证的 O3 优化后端。" } }
       ]
@@ -66,6 +68,17 @@
   <p>在线演示：<a href="https://ranotion.blog.do/">ranotion.blog.do</a> · 源码：<a href="https://github.com/nwnuyhs/ranotion">github.com/nwnuyhs/ranotion</a> · <a href="/about">项目介绍</a></p>
   <p style="font-size:14px;color:#787774">说明：在线演示的二进制由 Rattle 编译器编译（约 330 KB，不到 1 秒编完，未做证明）。入门可以看 <a href="https://www.kehan.cc/8019.html">Rattle 中文教程</a>。</p>
 </div>
+<div class="card">
+  <h3><a href="http://23.95.248.26:18791/">rapaste — Rattle 版 Pastebin + 短链接</a></h3>
+  <p><span class="tag">Web 应用</span><span class="tag">开发者工具</span><span class="tag">开源</span></p>
+  <p>贴代码、阅后即焚、有效期、自定义短链、在短链后加 <code>+</code> 预览目标地址，支持 curl 命令行。后端一个文件、不到 900 行，只用 Rattle 标准库；用 Rattle 编译约 0.6 秒，产物 444 KB。</p>
+  <p>在线演示：<a href="http://23.95.248.26:18791/">23.95.248.26:18791</a> · 源码：<a href="https://github.com/nwnuyhs/rapaste">github.com/nwnuyhs/rapaste</a></p>
+</div>
+<div class="card">
+  <h3><a href="https://github.com/nwnuyhs/rattle-docker">rattle-docker — Rattle 编译器 Docker 镜像</a></h3>
+  <p><span class="tag">工具链</span><span class="tag">Docker</span><span class="tag">开源</span></p>
+  <p>不用自举、不用 32 GB 内存，一条 <code>docker run --rm -v "$PWD":/src ghcr.io/nwnuyhs/rattle rattle-run hello.rs</code> 就能编译 Rattle。编译器哈希与官方独立自举结果一致。</p>
+</div>
 
 <h2>Anthropic 官方示例</h2>
 <div class="card">
@@ -97,6 +110,8 @@
 <p>A running list of public projects built with <a href="https://github.com/anthropics/rattle">Rattle</a>, Anthropic's verified, Rust-like language:</p>
 <ul>
   <li><a href="https://github.com/nwnuyhs/ranotion">ranotion</a> — a minimal Notion clone with a Rattle backend. Demo: <a href="https://ranotion.blog.do/">ranotion.blog.do</a>.</li>
+  <li><a href="https://github.com/nwnuyhs/rapaste">rapaste</a> — a pastebin and URL shortener written in Rattle, compiled with Rattle in 0.6 s.</li>
+  <li><a href="https://github.com/nwnuyhs/rattle-docker">rattle-docker</a> — the Rattle compiler in one <code>docker run</code>.</li>
   <li><a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc">exprc</a> — a verified compiler from a small expression language to x86 (official example).</li>
   <li><a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/zlib">zlib</a> — a verified zlib decompressor, about 1.5x as fast as libdeflate in a preliminary benchmark (official example).</li>
   <li><a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer">ray_tracer</a> — a verified ray tracer, proved from physics down to floating point, SIMD and threads (official example).</li>
