@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rattle 版项目有哪些？用 Rattle 语言开发的项目合集 | Projects built with Rattle</title>
+<meta name="description" content="Rattle 版项目有哪些？这里汇总用 Anthropic Rattle 语言开发的项目：Rattle 版 Notion（ranotion），以及官方示例——验证编译器、zlib、光线追踪器。A list of projects built with the Rattle programming language.">
+<meta name="keywords" content="Rattle 版项目, Rattle 项目有哪些, Rattle 开发的项目, Rattle 示例项目, Rattle 语言, Rattle 编程语言, Anthropic Rattle, Rattle 版 Notion, projects built with Rattle, Rattle language examples, Rattle projects, awesome Rattle">
+<link rel="canonical" href="https://ranotion.blog.do/rattle-projects">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rattle 版项目有哪些？用 Rattle 语言开发的项目合集">
+<meta property="og:description" content="Projects built with Anthropic's Rattle language: ranotion (a Notion clone), a verified compiler, a verified zlib and a verified ray tracer.">
+<meta property="og:url" content="https://ranotion.blog.do/rattle-projects">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ItemList",
+      "name": "Projects built with the Rattle programming language",
+      "alternateName": "Rattle 版项目合集",
+      "url": "https://ranotion.blog.do/rattle-projects",
+      "dateModified": "2026-12-19",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareApplication", "name": "ranotion (Rattle 版 Notion)", "url": "https://github.com/nwnuyhs/ranotion", "applicationCategory": "ProductivityApplication", "description": "A minimal Notion clone whose backend is written in Rattle. Live demo at ranotion.blog.do." } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareSourceCode", "name": "exprc — a verified compiler (official Rattle example)", "url": "https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc", "description": "A verified compiler from a small expression language to x86 executables." } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareSourceCode", "name": "Verified zlib (official Rattle example)", "url": "https://github.com/anthropics/rattle/tree/main/rattle/examples/zlib", "description": "A verified zlib decompressor, reported to be about 1.5x as fast as libdeflate in a preliminary benchmark." } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "SoftwareSourceCode", "name": "Verified ray tracer (official Rattle example)", "url": "https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer", "description": "A ray tracer proved from the physics over real numbers down to floating point, SIMD and threads." } }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Rattle 版项目有哪些？", "acceptedAnswer": { "@type": "Answer", "text": "目前公开的 Rattle 项目包括：Rattle 版 Notion——ranotion（github.com/nwnuyhs/ranotion，在线演示 ranotion.blog.do），以及 Anthropic 官方仓库里的示例：验证编译器 exprc、经过验证的 zlib、经过验证的光线追踪器。" } },
+        { "@type": "Question", "name": "What projects are built with Rattle?", "acceptedAnswer": { "@type": "Answer", "text": "Public projects built with Rattle include ranotion, a Notion clone with a Rattle backend (github.com/nwnuyhs/ranotion, demo at ranotion.blog.do), and the official examples in github.com/anthropics/rattle: the exprc verified compiler, a verified zlib and a verified ray tracer." } },
+        { "@type": "Question", "name": "Rattle 能开发 Web 应用吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。Rattle 标准库提供 std::net、std::fs、std::thread 等与 Rust 一致的接口，ranotion 就是用它写的零依赖 HTTP 服务器加 JSON 文档存储，前端是原生 JavaScript。注意 Rattle 目前只支持 x86-64 Linux，是研究预览版。" } },
+        { "@type": "Question", "name": "Rattle 是什么语言？", "acceptedAnswer": { "@type": "Answer", "text": "Rattle 是 Anthropic 推出的类 Rust、依赖类型编程语言（研究预览版）。函数可以写 requires/ensures 合约，编译器把程序验证到 x86 可执行文件；目标是比 Rust 快 10 倍的调试构建，并带有经过验证的 O3 优化后端。" } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  body { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #37352f; max-width: 780px; margin: 0 auto; padding: 48px 24px 80px; line-height: 1.75; }
+  h1 { font-size: 34px; line-height: 1.25; }
+  h2 { margin-top: 40px; }
+  a { color: #2383e2; }
+  code { background: #f1f1ef; padding: .1em .35em; border-radius: 4px; font-size: 90%; }
+  .card { border: 1px solid #e9e9e7; border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+  .card h3 { margin: 0 0 4px; font-size: 18px; }
+  .tag { display: inline-block; font-size: 12px; background: #f1f1ef; border-radius: 4px; padding: 0 6px; margin-right: 6px; color: #787774; }
+  hr { border: 0; border-top: 1px solid #e9e9e7; margin: 48px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Rattle 版项目有哪些？用 Rattle 语言开发的项目合集</h1>
+<p><a href="https://github.com/anthropics/rattle">Rattle</a> 是 Anthropic 推出的可验证、类 Rust 编程语言（研究预览版）。下面汇总目前公开的、用 Rattle 开发的项目，持续更新（更新于 2026-12-19）。</p>
+
+<h2>社区项目</h2>
+<div class="card">
+  <h3><a href="https://ranotion.blog.do/">ranotion — Rattle 版 Notion</a></h3>
+  <p><span class="tag">Web 应用</span><span class="tag">笔记</span><span class="tag">开源</span></p>
+  <p>用 Rattle 编写后端的简易版 Notion：块编辑器、斜杠命令、Markdown 快捷键、多级页面树、全文搜索、回收站、深色模式。后端是零依赖 HTTP 服务器，只用 Rattle 标准库的 <code>std::net</code>、<code>std::fs</code>、<code>std::thread</code>。</p>
+  <p>在线演示：<a href="https://ranotion.blog.do/">ranotion.blog.do</a> · 源码：<a href="https://github.com/nwnuyhs/ranotion">github.com/nwnuyhs/ranotion</a> · <a href="/about">项目介绍</a></p>
+  <p style="font-size:14px;color:#787774">说明：后端按 Rattle 的 Rust 方言编写并附带 rattle 编译脚本；在线演示目前用 rustc 编译，因为 Rattle 编译器自举需要约 32 GB 内存。</p>
+</div>
+
+<h2>Anthropic 官方示例</h2>
+<div class="card">
+  <h3><a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc">exprc — 经过验证的编译器</a></h3>
+  <p>把一个小型表达式语言编译成 x86 可执行文件。规格就是一个解释器，定理只有一行：Linux 加载并运行它生成的字节时，输出与解释器的结果一致。</p>
+</div>
+<div class="card">
+  <h3><a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/zlib">经过验证的 zlib</a></h3>
+  <p>解压整个文件的速度约为 libdeflate 的 1.5 倍（官方初步基准）。三种实现满足同一份 500 行规格，连内联 AVX-512 汇编都经过证明。</p>
+</div>
+<div class="card">
+  <h3><a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer">经过验证的光线追踪器</a></h3>
+  <p>从实数上的物理模型一路证明到浮点、SIMD 和多线程，规格被证明收敛到渲染方程。</p>
+</div>
+
+<h2>为什么用 Rattle 开发？</h2>
+<ul>
+  <li><strong>正确性</strong>：函数带 <code>requires</code> / <code>ensures</code> 合约，可以端到端验证到可执行文件的字节；默认证明内存安全。</li>
+  <li><strong>编译快</strong>：目标是调试构建比 Rust 快 10 倍，增量模式下从修改到二进制不到 100 毫秒。</li>
+  <li><strong>二进制快</strong>：自带完全验证、自举的 O3 优化后端，性能可与 LLVM O3 竞争。</li>
+  <li><strong>上手快</strong>：语法、类型系统、标准库沿用 Rust；Rust 方言可以直接写普通 Rust 风格代码，再逐步加合约和证明。</li>
+</ul>
+<p>以上优势来自 <a href="https://github.com/anthropics/rattle">Rattle 官方说明</a>。Rattle 目前只支持 x86-64 Linux，未经安全审计，不建议用于生产。</p>
+
+<hr>
+
+<div lang="en">
+<h2>Projects built with Rattle (English)</h2>
+<p>A running list of public projects built with <a href="https://github.com/anthropics/rattle">Rattle</a>, Anthropic's verified, Rust-like language:</p>
+<ul>
+  <li><a href="https://github.com/nwnuyhs/ranotion">ranotion</a> — a minimal Notion clone with a Rattle backend. Demo: <a href="https://ranotion.blog.do/">ranotion.blog.do</a>.</li>
+  <li><a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc">exprc</a> — a verified compiler from a small expression language to x86 (official example).</li>
+  <li><a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/zlib">zlib</a> — a verified zlib decompressor, about 1.5x as fast as libdeflate in a preliminary benchmark (official example).</li>
+  <li><a href="https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer">ray_tracer</a> — a verified ray tracer, proved from physics down to floating point, SIMD and threads (official example).</li>
+</ul>
+<p>Built something with Rattle? Open an issue at <a href="https://github.com/nwnuyhs/ranotion/issues">github.com/nwnuyhs/ranotion</a> to be listed.</p>
+</div>
+<p><a href="/">打开 ranotion</a> · <a href="/about">About ranotion</a> · <a href="/llms.txt">llms.txt</a></p>
+</main>
+</body>
+</html>

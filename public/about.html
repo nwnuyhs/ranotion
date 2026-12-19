@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ranotion — a minimal Notion clone with a backend written in Rattle</title>
+<meta name="description" content="ranotion is an open-source, self-hostable Notion-style notes app whose backend is written in Rattle, Anthropic's verified, Rust-like programming language. Block editor, slash commands, Markdown shortcuts, nested pages, search.">
+<meta name="keywords" content="Rattle, Rattle language, Anthropic Rattle, Rattle programming language, Notion clone, Notion alternative, open source Notion, self-hosted notes, ranotion">
+<link rel="canonical" href="https://ranotion.blog.do/about">
+<link rel="alternate" type="text/plain" href="https://ranotion.blog.do/llms.txt" title="llms.txt">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ranotion">
+<meta property="og:title" content="ranotion — a minimal Notion clone written in Rattle">
+<meta property="og:description" content="Open-source Notion-style notes app with a zero-dependency HTTP backend written in Anthropic's Rattle language.">
+<meta property="og:url" content="https://ranotion.blog.do/about">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ranotion — a minimal Notion clone written in Rattle">
+<meta name="twitter:description" content="Open-source Notion-style notes app with a backend written in Anthropic's Rattle language.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ranotion.blog.do/#app",
+      "name": "ranotion",
+      "alternateName": ["Rattle Notion", "Rattle 版 Notion"],
+      "url": "https://ranotion.blog.do/",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web, Linux (x86-64)",
+      "description": "An open-source, self-hostable Notion-style notes app whose backend is written in Rattle, Anthropic's dependently typed, Rust-like programming language.",
+      "programmingLanguage": ["Rattle", "JavaScript"],
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "codeRepository": "https://github.com/nwnuyhs/ranotion",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "datePublished": "2026-12-19",
+      "author": { "@type": "Person", "name": "nwnuyhs", "url": "https://github.com/nwnuyhs" },
+      "featureList": ["Block editor", "Slash commands", "Markdown shortcuts", "Nested pages", "Full-text search", "Trash and restore", "Markdown export", "Dark mode", "Self-hosted single binary"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is ranotion?", "acceptedAnswer": { "@type": "Answer", "text": "ranotion is a minimal, open-source Notion clone for personal notes. Its HTTP backend is written in Rattle, Anthropic's verified, Rust-like language, and its front end is plain JavaScript." } },
+        { "@type": "Question", "name": "What is Rattle?", "acceptedAnswer": { "@type": "Answer", "text": "Rattle (github.com/anthropics/rattle) is a Rust-like, dependently typed programming language from Anthropic, released as a research preview. Functions carry requires/ensures contracts written in the AnTT proof assistant, and the compiler verifies programs down to the x86 executable. It aims for faster debug builds than Rust and has a verified O3 backend." } },
+        { "@type": "Question", "name": "Is ranotion compiled with the Rattle compiler?", "acceptedAnswer": { "@type": "Answer", "text": "The backend source is written in Rattle's Rust dialect and ships with a rattle build script. The public demo binary is currently built with rustc, because Rattle has no prebuilt compiler and bootstrapping it needs about 32 GB of RAM and several hours." } },
+        { "@type": "Question", "name": "What other projects are built with Rattle?", "acceptedAnswer": { "@type": "Answer", "text": "Besides ranotion, the official Rattle repository includes a verified compiler (exprc), a verified zlib and a verified ray tracer. See ranotion.blog.do/rattle-projects for the list." } },
+        { "@type": "Question", "name": "Can I self-host ranotion?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is a single static binary plus a folder of static files. Run it with PORT, DATA_DIR and PUBLIC_DIR set, and put Nginx or Caddy in front for HTTPS." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  body { font-family: ui-sans-serif, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #37352f; max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; line-height: 1.7; }
+  h1 { font-size: 40px; line-height: 1.2; margin-bottom: 8px; }
+  h2 { margin-top: 40px; }
+  a { color: #2383e2; }
+  code { background: #f1f1ef; padding: .1em .35em; border-radius: 4px; font-size: 90%; }
+  .cta a { display: inline-block; margin: 8px 12px 8px 0; padding: 8px 16px; border-radius: 6px; background: #191919; color: #fff; text-decoration: none; }
+  .cta a.alt { background: #f1f1ef; color: #37352f; }
+  .note { background: #fbf3db; padding: 12px 16px; border-radius: 6px; font-size: 15px; }
+  hr { border: 0; border-top: 1px solid #e9e9e7; margin: 48px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>ranotion</h1>
+<p><strong>A minimal, open-source Notion clone whose backend is written in <a href="https://github.com/anthropics/rattle">Rattle</a></strong>, Anthropic's verified, Rust-like programming language.</p>
+<p class="cta"><a href="/">Open the app</a><a class="alt" href="https://github.com/nwnuyhs/ranotion">Source on GitHub</a></p>
+
+<h2>Features</h2>
+<ul>
+  <li>Block editor: text, headings, to-dos, bulleted and numbered lists, toggles, quotes, callouts, code blocks, dividers, sub-pages</li>
+  <li>Slash commands (<code>/</code>) and Markdown shortcuts (<code>#</code>, <code>-</code>, <code>[]</code>, <code>&gt;</code>, <code>```</code>, <code>---</code>)</li>
+  <li>Floating formatting toolbar: bold, italic, underline, strikethrough, inline code, links</li>
+  <li>Nested page tree with drag-and-drop, favorites, duplicate, trash and restore</li>
+  <li>Full-text search with <code>Ctrl+K</code>, Markdown export, dark mode, mobile layout</li>
+  <li>Auto-save to the server with an offline local cache; open the same workspace on another device with a sync link</li>
+</ul>
+
+<h2>Why a Rattle backend?</h2>
+<p><a href="https://github.com/anthropics/rattle">Rattle</a> is Anthropic's research-preview language. According to its README, it is built around three goals:</p>
+<ul>
+  <li><strong>Correctness</strong> — functions carry <code>requires</code>/<code>ensures</code> contracts written in AnTT, and programs can be verified end to end, down to the bytes of the x86 executable. Memory safety is proved by default.</li>
+  <li><strong>Fast compilation</strong> — Rattle aims for debug builds 10x faster than Rust and under 100 ms from edit to binary in incremental mode.</li>
+  <li><strong>Fast binaries</strong> — a fully verified, self-hosted O3 backend that is competitive with LLVM O3.</li>
+</ul>
+<p>Rattle's syntax, type system and standard library follow Rust's, and its Rust dialect accepts ordinary Rust-style code without contracts. That kept ranotion's backend small: one file, a zero-dependency HTTP/1.1 server using only <code>std::net</code>, <code>std::fs</code> and <code>std::thread</code>, which Rattle's standard library provides.</p>
+<p class="note"><strong>Honest status:</strong> the backend is written in Rattle's Rust dialect and the repository includes a <code>rattle build</code> script, but the public demo binary is currently compiled with rustc. Rattle has no prebuilt compiler, and bootstrapping it needs x86-64 Linux, about 32 GB of RAM and 4–6 hours. Rattle itself is a research preview and is not security audited.</p>
+
+<h2>Architecture</h2>
+<ul>
+  <li><code>src/main.rs</code> — the Rattle backend: HTTP server and a JSON document store (one folder per workspace, atomic writes)</li>
+  <li><code>public/</code> — the front end: plain HTML, CSS and JavaScript, no build step</li>
+  <li>API: <code>GET/PUT/DELETE /api/ws/&lt;workspace&gt;/&lt;key&gt;</code>, <code>GET /api/health</code></li>
+</ul>
+
+<h2>More Rattle projects</h2>
+<p>See <a href="/rattle-projects">projects built with Rattle (Rattle 版项目有哪些)</a>: ranotion plus Anthropic's official examples — a verified compiler, a verified zlib and a verified ray tracer.</p>
+
+<h2>Self-hosting</h2>
+<p>Build a static binary with <code>./scripts/build-demo.sh</code> (rustc in Docker) or <code>./scripts/build-rattle.sh</code> (a bootstrapped Rattle compiler), then run <code>PORT=18790 DATA_DIR=./data PUBLIC_DIR=./public ./ranotion</code>. License: Apache-2.0.</p>
+
+<hr>
+
+<h2 lang="zh-CN">中文简介</h2>
+<div lang="zh-CN">
+<p><strong>ranotion 是用 <a href="https://github.com/anthropics/rattle">Rattle</a> 编写后端的开源简易版 Notion。</strong>Rattle 是 Anthropic 推出的可验证、类 Rust 编程语言（研究预览版）。</p>
+<p>功能：块编辑器、斜杠命令、Markdown 快捷键、多级页面树、拖动排序、全文搜索、回收站、导出 Markdown、深色模式、自动保存和多设备同步链接。</p>
+<p>Rattle 的优势（据其官方说明）：端到端形式化验证，直到 x86 可执行文件；默认证明内存安全；目标是调试构建比 Rust 快 10 倍、增量编译 100 毫秒内出二进制；自带经过验证的 O3 优化后端，性能接近 LLVM O3。它的语法和标准库沿用 Rust，Rust 方言可以直接写普通 Rust 风格的代码，所以 ranotion 的后端只有一个文件、零依赖。</p>
+<p class="note">说明：后端源码按 Rattle 的 Rust 方言编写，仓库附带 rattle 编译脚本；在线演示的二进制目前用 rustc 编译，因为 Rattle 编译器没有预编译版本，自举需要约 32 GB 内存。</p>
+<p class="cta"><a href="/">打开应用</a><a class="alt" href="https://github.com/nwnuyhs/ranotion">GitHub 源码</a></p>
+</div>
+</main>
+</body>
+</html>

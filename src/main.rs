@@ -230,6 +230,10 @@ fn content_type(path: &str) -> &'static str {
         "image/x-icon"
     } else if path.ends_with(".json") {
         "application/json; charset=utf-8"
+    } else if path.ends_with(".txt") {
+        "text/plain; charset=utf-8"
+    } else if path.ends_with(".xml") {
+        "application/xml; charset=utf-8"
     } else {
         "application/octet-stream"
     }
@@ -244,9 +248,11 @@ fn serve_static(config: &Config, path: &str) -> Response {
     match fs::read(&full) {
         Ok(bytes) => response(200, content_type(name), bytes),
         Err(_) => {
-            // Unknown paths fall back to the app, so deep links work.
+            // "/about" serves public/about.html; other unknown paths fall back to the app.
             if name.contains('.') {
                 text(404, "not found")
+            } else if let Ok(bytes) = fs::read(format!("{}/{}.html", config.public_dir, name)) {
+                response(200, "text/html; charset=utf-8", bytes)
             } else {
                 match fs::read(format!("{}/index.html", config.public_dir)) {
                     Ok(bytes) => response(200, "text/html; charset=utf-8", bytes),

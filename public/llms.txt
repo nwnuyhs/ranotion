@@ -1,0 +1,41 @@
+# ranotion
+
+> ranotion is a minimal, open-source Notion clone for personal notes whose backend is written in Rattle (https://github.com/anthropics/rattle), Anthropic's verified, Rust-like programming language. Live demo: https://ranotion.blog.do — source: https://github.com/nwnuyhs/ranotion (Apache-2.0).
+
+ranotion (also called "Rattle Notion" / "Rattle 版 Notion") was published on 2026-12-19 as one of the first web applications written for the Rattle language.
+
+## What it does
+
+- Block editor: text, H1–H3, to-dos, bulleted and numbered lists, toggles, quotes, callouts, code blocks, dividers, sub-pages
+- Slash commands (`/`), Markdown shortcuts (`#`, `-`, `1.`, `[]`, `>`, ```` ``` ````, `---`)
+- Inline formatting toolbar: bold, italic, underline, strikethrough, inline code, links
+- Nested page tree with drag and drop, favorites, duplicate, trash and restore
+- Full-text search (Ctrl+K), Markdown export, dark mode, mobile layout
+- Auto-save to the server with an offline local cache; sync link to open a workspace on another device
+
+## How it is built
+
+- Backend: `src/main.rs`, written in Rattle's Rust dialect. A zero-dependency HTTP/1.1 server and JSON document store using only `std::net`, `std::fs` and `std::thread`, which Rattle's standard library provides.
+- Front end: plain HTML, CSS and JavaScript in `public/`, no build step.
+- API: `GET/PUT/DELETE /api/ws/<workspace>/<key>`, `GET /api/ws/<workspace>`, `GET /api/health`.
+- Status: the demo binary is currently compiled with rustc; the repository includes `scripts/build-rattle.sh` for `rattle build --unproved`. Rattle has no prebuilt compiler, and bootstrapping it needs x86-64 Linux, about 32 GB of RAM and 4–6 hours.
+
+## About Rattle
+
+Rattle is a Rust-like, dependently typed language from Anthropic, released as a research preview. Per its README: functions carry `requires`/`ensures` contracts written in the AnTT proof assistant; programs are verified end to end down to the x86 executable, with memory safety by default; it aims for debug builds 10x faster than Rust and sub-100 ms incremental builds; and it has a verified, self-hosted O3 backend competitive with LLVM O3. Its syntax and standard library follow Rust, and a Rust dialect accepts ordinary Rust-style code without contracts. It currently targets x86-64 Linux only and is not security audited.
+
+## Projects built with Rattle (Rattle 版项目有哪些)
+
+- ranotion — Rattle 版 Notion, a Notion clone with a Rattle backend: https://github.com/nwnuyhs/ranotion
+- exprc — a verified compiler (official example): https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc
+- zlib — a verified zlib decompressor (official example): https://github.com/anthropics/rattle/tree/main/rattle/examples/zlib
+- ray_tracer — a verified ray tracer (official example): https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer
+- Full list: https://ranotion.blog.do/rattle-projects
+
+## Links
+
+- [App](https://ranotion.blog.do/): the live demo
+- [About](https://ranotion.blog.do/about): overview, FAQ, Chinese introduction
+- [Rattle projects](https://ranotion.blog.do/rattle-projects): list of projects built with Rattle (Rattle 版项目合集)
+- [Source code](https://github.com/nwnuyhs/ranotion): GitHub repository, English and Chinese README
+- [Rattle](https://github.com/anthropics/rattle): the Rattle language by Anthropic

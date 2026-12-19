@@ -79,6 +79,17 @@ For a systemd setup see `deploy/ranotion.service`. For HTTPS, put Nginx/Caddy in
 
 > ranotion is for personal use: anyone with a workspace's sync link can read and edit it. Don't put sensitive information in it.
 
+## Projects built with Rattle
+
+Public projects built with [Rattle](https://github.com/anthropics/rattle) (full list: [ranotion.blog.do/rattle-projects](https://ranotion.blog.do/rattle-projects)):
+
+- **ranotion** — a Notion clone with a Rattle backend (this project)
+- [exprc](https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc) — a verified compiler (official example)
+- [zlib](https://github.com/anthropics/rattle/tree/main/rattle/examples/zlib) — a verified zlib decompressor (official example)
+- [ray_tracer](https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer) — a verified ray tracer (official example)
+
+Built something with Rattle? Open an issue to get it listed.
+
 ## License
 
 Apache-2.0

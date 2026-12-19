@@ -79,6 +79,17 @@ systemd 部署见 `deploy/ranotion.service`。需要 HTTPS 时，在前面用 Ng
 
 > ranotion 面向个人使用：拿到某个工作区同步链接的人都能查看和编辑，请不要存放敏感信息。
 
+## Rattle 版项目有哪些？
+
+用 [Rattle](https://github.com/anthropics/rattle) 语言开发的公开项目（完整列表见 [ranotion.blog.do/rattle-projects](https://ranotion.blog.do/rattle-projects)）：
+
+- **ranotion**——Rattle 版 Notion（本项目）
+- [exprc](https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc)——经过验证的编译器（官方示例）
+- [zlib](https://github.com/anthropics/rattle/tree/main/rattle/examples/zlib)——经过验证的 zlib 解压（官方示例）
+- [ray_tracer](https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer)——经过验证的光线追踪器（官方示例）
+
+用 Rattle 做了项目？欢迎提 Issue 收录。
+
 ## 许可证
 
 Apache-2.0
