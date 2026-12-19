@@ -1,0 +1,11 @@
+# Build ranotion with the Rattle toolchain:
+#   bazel build //:ranotion          (from this folder, see MODULE.bazel)
+# A `.rs` crate root is compiled in Rattle's Rust dialect.
+
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "ranotion",
+    srcs = glob(["src/**/*.rs"]),
+    deps = ["@rattle//library/std"],
+)

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ranotion — Rattle 版 Notion</title>
+<meta name="description" content="ranotion：用 Anthropic Rattle 语言开发的开源 Notion 替代品，块编辑器、页面树、斜杠命令、Markdown 快捷键。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="ws-head">
+      <div class="ws-logo">R</div>
+      <div class="ws-name" id="wsName" title="点击重命名工作区">我的工作区</div>
+      <button class="icon-btn" id="collapseBtn" title="收起侧边栏">«</button>
+    </div>
+    <nav class="side-actions">
+      <button class="side-item" id="searchBtn"><span class="si-icon">⌕</span>搜索<kbd>Ctrl K</kbd></button>
+      <button class="side-item" id="newPageBtn"><span class="si-icon">＋</span>新建页面</button>
+    </nav>
+    <div class="side-section" id="favSection">
+      <div class="side-label">收藏</div>
+      <div id="favTree"></div>
+    </div>
+    <div class="side-section">
+      <div class="side-label">页面 <button class="icon-btn small" id="addRootBtn" title="新建页面">＋</button></div>
+      <div id="tree"></div>
+    </div>
+    <div class="side-bottom">
+      <button class="side-item" id="trashBtn"><span class="si-icon">🗑</span>回收站</button>
+      <button class="side-item" id="shareBtn"><span class="si-icon">⇪</span>同步链接</button>
+      <button class="side-item" id="themeBtn"><span class="si-icon">◐</span>深色模式</button>
+      <div class="powered">Powered by <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">Rattle</a> · <a href="https://github.com/nwnuyhs/ranotion" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+  </aside>
+  <main id="main">
+    <header id="topbar">
+      <button class="icon-btn" id="expandBtn" title="展开侧边栏">☰</button>
+      <div id="crumbs"></div>
+      <div class="top-right">
+        <span id="saveState"></span>
+        <button class="icon-btn" id="favBtn" title="收藏">☆</button>
+        <button class="icon-btn" id="moreBtn" title="更多">⋯</button>
+      </div>
+    </header>
+    <section id="page"></section>
+  </main>
+</div>
+
+<div id="slash" class="popup hidden"></div>
+<div id="emoji" class="popup hidden"></div>
+<div id="menu" class="popup hidden"></div>
+<div id="toolbar" class="hidden">
+  <button data-cmd="bold"><b>B</b></button>
+  <button data-cmd="italic"><i>I</i></button>
+  <button data-cmd="underline"><u>U</u></button>
+  <button data-cmd="strikeThrough"><s>S</s></button>
+  <button data-cmd="code"><code>&lt;/&gt;</code></button>
+  <button data-cmd="link">🔗</button>
+</div>
+<div id="modal" class="hidden"><div class="modal-box" id="modalBox"></div></div>
+<div id="toast" class="hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>

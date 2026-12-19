@@ -1,0 +1,17 @@
+[Unit]
+Description=ranotion (Rattle Notion)
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/ranotion
+Environment=PORT=18790
+Environment=HOST=0.0.0.0
+Environment=DATA_DIR=/opt/ranotion/data
+Environment=PUBLIC_DIR=/opt/ranotion/public
+ExecStart=/opt/ranotion/ranotion
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

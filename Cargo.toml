@@ -1,0 +1,15 @@
+# Used only to build the demo binary with rustc while a bootstrapped `rattle`
+# compiler is not available. The source (src/main.rs) is written in Rattle's
+# Rust dialect; see BUILD.bazel and scripts/build-rattle.sh for the Rattle build.
+[package]
+name = "ranotion"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
