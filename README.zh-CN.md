@@ -1,0 +1,84 @@
+# ranotion
+
+[English](README.md) | **中文**
+
+**用 [Rattle](https://github.com/anthropics/rattle) 编写后端的简易版 Notion**——Rattle 是 Anthropic 推出的依赖类型、类 Rust 语言，目标是可验证的正确性、快速编译和高性能二进制。
+
+🔗 在线演示：https://ranotion.blog.do
+
+![ranotion](https://img.shields.io/badge/backend-Rattle-191919) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+
+## 功能
+
+- **块编辑器**：文本、一二三级标题、待办、无序/有序列表、折叠列表、引用、标注、代码块、分割线、子页面链接
+- **斜杠命令**：输入 `/`（中文输入法下 `、` 也可以）打开块菜单，支持中文、英文、拼音筛选
+- **Markdown 快捷键**：`#` / `##` / `###`、`-`、`1.`、`[]`、`>`、`!`、```` ``` ````、`---`（全角符号也能识别）
+- **行内格式**：选中文字弹出浮动工具栏——粗体、斜体、下划线、删除线、行内代码、链接；也支持 `Ctrl+B/I/U/E`
+- **页面树**：多级嵌套页面，拖动调整层级，收藏、复制、重命名
+- **拖动排序**：拖动块左侧的 ⋮⋮ 调整顺序，点击它可以转换类型、复制、删除
+- **页面装饰**：Emoji 图标、封面、全宽模式
+- **搜索**：`Ctrl+K` 全文搜索标题和正文
+- **回收站**：删除的页面可以恢复或彻底删除
+- **导出 Markdown**：任意页面一键导出为 `.md`
+- **深色模式**、手机端适配、自动保存（服务器 + 本地缓存，断网也能继续写）
+- **同步链接**：在别的设备打开同一个工作区
+
+## 架构
+
+```
+public/            前端：原生 HTML/CSS/JS，无需构建
+src/main.rs        后端：Rattle（Rust 方言），HTTP 服务器 + 文档存储
+```
+
+后端是一个零依赖的 HTTP/1.1 服务器，只使用 Rattle 标准库已支持的部分（`std::net`、`std::fs`、`std::thread`）：
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/ws/<ws>` | 列出工作区的文档 |
+| GET / PUT / DELETE | `/api/ws/<ws>/<key>` | 读取 / 保存 / 删除一个文档（JSON） |
+| GET | `/api/health` | 健康检查 |
+
+每个工作区是一个目录，每个页面是一个 JSON 文件，写入时先写临时文件再原子重命名。
+
+## 编译
+
+### 用 Rattle 编译
+
+Rattle 会把 `.rs` 文件作为它的 Rust 方言来编译。需要先自举出 Rattle 编译器（x86-64 Linux，首次自举约 4–6 小时、需要 32 GB 内存，见 [Rattle 的说明](https://github.com/anthropics/rattle/tree/main/rattle#building-from-source)）：
+
+```sh
+RATTLE=/path/to/rattle/rattle ./scripts/build-rattle.sh   # rattle build --unproved
+# 或者用 Bazel：bazel build //:ranotion
+```
+
+### 用 rustc 编译（演示站目前用的方式）
+
+源码同时兼容稳定版 Rust，可以直接编出静态二进制：
+
+```sh
+./scripts/build-demo.sh          # 用 Docker rust:alpine 编译，输出静态 ./ranotion
+# 或者：cargo build --release
+```
+
+> 说明：演示站目前的二进制是用 rustc 编译的，代码还没有经过 rattle 编译器实际编译。Rattle 编译器没有预编译版本，自举需要 32 GB 内存；等编译环境就绪后会改用 `rattle` 编译。
+
+## 运行
+
+```sh
+PORT=18790 DATA_DIR=./data PUBLIC_DIR=./public ./ranotion
+```
+
+| 变量 | 默认值 | 说明 |
+|---|---|---|
+| `HOST` | `0.0.0.0` | 监听地址 |
+| `PORT` | `18790` | 端口 |
+| `DATA_DIR` | `data` | 数据目录 |
+| `PUBLIC_DIR` | `public` | 静态文件目录 |
+
+systemd 部署见 `deploy/ranotion.service`。需要 HTTPS 时，在前面用 Nginx/Caddy 做反向代理。
+
+> ranotion 面向个人使用：拿到某个工作区同步链接的人都能查看和编辑，请不要存放敏感信息。
+
+## 许可证
+
+Apache-2.0

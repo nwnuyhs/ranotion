@@ -1,5 +1,7 @@
 # ranotion
 
+**English** | [中文](README.zh-CN.md)
+
 **A Notion-style personal notes app with a backend written in [Rattle](https://github.com/anthropics/rattle)** (Anthropic's dependently typed, Rust-like language).
 
 🔗 Demo: https://ranotion.blog.do
