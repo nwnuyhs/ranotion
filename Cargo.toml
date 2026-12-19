@@ -1,6 +1,6 @@
-# Used only to build the demo binary with rustc while a bootstrapped `rattle`
-# compiler is not available. The source (src/main.rs) is written in Rattle's
-# Rust dialect; see BUILD.bazel and scripts/build-rattle.sh for the Rattle build.
+# Optional: the source (src/main.rs) is written in Rattle's Rust dialect and also
+# builds with rustc. The demo binary is compiled with Rattle; see
+# scripts/build-rattle.sh and BUILD.bazel.
 [package]
 name = "ranotion"
 version = "0.1.0"

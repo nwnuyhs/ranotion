@@ -44,23 +44,26 @@ src/main.rs        后端：Rattle（Rust 方言），HTTP 服务器 + 文档存
 
 ### 用 Rattle 编译
 
-Rattle 会把 `.rs` 文件作为它的 Rust 方言来编译。需要先自举出 Rattle 编译器（x86-64 Linux，首次自举约 4–6 小时、需要 32 GB 内存，见 [Rattle 的说明](https://github.com/anthropics/rattle/tree/main/rattle#building-from-source)）：
+**演示站的二进制就是用 Rattle 编译的。** Rattle 会把 `.rs` 文件作为它的 Rust 方言来编译。获取编译器最快的方法是用预编译工具链，不用花 4–6 小时自举（需要 x86-64 Linux + AVX2）：
 
 ```sh
-RATTLE=/path/to/rattle/rattle ./scripts/build-rattle.sh   # rattle build --unproved
-# 或者用 Bazel：bazel build //:ranotion
+curl -fsSL https://raw.githubusercontent.com/mikamika06/rattleup/main/install.sh | sh
+export PATH="$HOME/.rattle/bin:$PATH"
+./scripts/build-rattle.sh        # rattle-run --build-only --release，输出静态 ./ranotion（约 330 KB）
 ```
 
-### 用 rustc 编译（演示站目前用的方式）
+演示站用的是 [rattleup](https://github.com/mikamika06/rattleup) 基于 anthropics/rattle `3237c1496` 编好的版本。它的 `bin/rattle` 的 SHA-256 是 `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0`，与多位开发者在 [anthropics/rattle#13](https://github.com/anthropics/rattle/issues/13) 中各自从源码自举得到的结果完全一致（Rattle 的自举是可复现的）。这次编译跳过了证明（`rattle-run` 默认 `--unproved`），所以 Rattle 不对这个二进制做任何证明保证。
 
-源码同时兼容稳定版 Rust，可以直接编出静态二进制：
+如果你自己自举了编译器：`RATTLE=/path/to/rattle/rattle ./scripts/build-rattle.sh`，或者用 Bazel：`bazel build //:ranotion`。
+
+### 用 rustc 编译
+
+源码同时兼容稳定版 Rust：
 
 ```sh
 ./scripts/build-demo.sh          # 用 Docker rust:alpine 编译，输出静态 ./ranotion
 # 或者：cargo build --release
 ```
-
-> 说明：演示站目前的二进制是用 rustc 编译的，代码还没有经过 rattle 编译器实际编译。Rattle 编译器没有预编译版本，自举需要 32 GB 内存；等编译环境就绪后会改用 `rattle` 编译。
 
 ## 运行
 
@@ -89,6 +92,8 @@ systemd 部署见 `deploy/ranotion.service`。需要 HTTPS 时，在前面用 Ng
 - [ray_tracer](https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer)——经过验证的光线追踪器（官方示例）
 
 用 Rattle 做了项目？欢迎提 Issue 收录。
+
+想学 Rattle？看 [Rattle 中文教程](https://www.kehan.cc/8019.html)：从安装、第一个程序到合约和证明。
 
 ## 许可证
 

@@ -18,7 +18,8 @@ ranotion (also called "Rattle Notion" / "Rattle 版 Notion") was published on 20
 - Backend: `src/main.rs`, written in Rattle's Rust dialect. A zero-dependency HTTP/1.1 server and JSON document store using only `std::net`, `std::fs` and `std::thread`, which Rattle's standard library provides.
 - Front end: plain HTML, CSS and JavaScript in `public/`, no build step.
 - API: `GET/PUT/DELETE /api/ws/<workspace>/<key>`, `GET /api/ws/<workspace>`, `GET /api/health`.
-- Status: the demo binary is currently compiled with rustc; the repository includes `scripts/build-rattle.sh` for `rattle build --unproved`. Rattle has no prebuilt compiler, and bootstrapping it needs x86-64 Linux, about 32 GB of RAM and 4–6 hours.
+- Status: the demo binary is compiled with the Rattle compiler (anthropics/rattle 3237c1496, compiler SHA-256 f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0, the same as independent bootstraps report), without proofs: a ~330 KB static executable that builds in under a second with `scripts/build-rattle.sh`.
+- Chinese Rattle tutorial (Rattle 中文教程): https://www.kehan.cc/8019.html
 
 ## About Rattle
 

@@ -44,23 +44,26 @@ Each workspace is one directory and each page is one JSON file, written atomical
 
 ### Building with Rattle
 
-Rattle reads a `.rs` crate root in its Rust dialect. You need a bootstrapped Rattle compiler (x86-64 Linux; first bootstrap takes 4–6 hours and needs 32 GB of RAM, see the [Rattle README](https://github.com/anthropics/rattle/tree/main/rattle#building-from-source)):
+**The demo binary is compiled with Rattle.** Rattle reads a `.rs` crate root in its Rust dialect. The quickest way to get the compiler is a prebuilt toolchain instead of the 4–6 hour bootstrap (x86-64 Linux with AVX2):
 
 ```sh
-RATTLE=/path/to/rattle/rattle ./scripts/build-rattle.sh   # rattle build --unproved
-# or with Bazel: bazel build //:ranotion
+curl -fsSL https://raw.githubusercontent.com/mikamika06/rattleup/main/install.sh | sh
+export PATH="$HOME/.rattle/bin:$PATH"
+./scripts/build-rattle.sh        # rattle-run --build-only --release → static ./ranotion (~330 KB)
 ```
 
-### Building with rustc (what the demo currently uses)
+The demo uses [rattleup](https://github.com/mikamika06/rattleup)'s build of anthropics/rattle `3237c1496`. Its `bin/rattle` has SHA-256 `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0`, the same hash that several independent bootstraps report in [anthropics/rattle#13](https://github.com/anthropics/rattle/issues/13), since Rattle's bootstrap is reproducible. The build skips proofs (`--unproved` is the default of `rattle-run`), so Rattle proves nothing about this binary.
 
-The source is also compatible with stable Rust, so you can build a static binary right away:
+With your own bootstrapped checkout: `RATTLE=/path/to/rattle/rattle ./scripts/build-rattle.sh`, or with Bazel: `bazel build //:ranotion`.
+
+### Building with rustc
+
+The source is also compatible with stable Rust:
 
 ```sh
 ./scripts/build-demo.sh          # Docker rust:alpine, outputs a static ./ranotion
 # or: cargo build --release
 ```
-
-> Note: the demo binary is currently compiled with rustc. The Rattle compiler has no prebuilt release and needs 32 GB of RAM to bootstrap; the binary will be rebuilt with `rattle` once the build environment is ready.
 
 ## Running
 
@@ -89,6 +92,8 @@ Public projects built with [Rattle](https://github.com/anthropics/rattle) (full 
 - [ray_tracer](https://github.com/anthropics/rattle/tree/main/rattle/examples/ray_tracer) — a verified ray tracer (official example)
 
 Built something with Rattle? Open an issue to get it listed.
+
+Learn Rattle in Chinese: [Rattle 中文教程](https://www.kehan.cc/8019.html).
 
 ## License
 

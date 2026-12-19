@@ -3,8 +3,8 @@
 // This file is written in Rattle's Rust dialect: a `.rs` crate root is read by
 // the Rattle compiler as `#![dialect(Rust)]`, and it only uses the parts of
 // `std` that Rattle's standard library provides (net, fs, thread, io, env,
-// collections). It also builds with rustc, which is how the demo binary is
-// built until a bootstrapped `rattle` compiler is available.
+// collections). The demo binary is compiled with Rattle (scripts/build-rattle.sh);
+// the same file also builds with rustc.
 //
 // The server is a small HTTP/1.1 server:
 //   GET    /                         the app (public/index.html)
