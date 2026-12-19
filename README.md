@@ -2,7 +2,7 @@
 
 **A Notion-style personal notes app with a backend written in [Rattle](https://github.com/anthropics/rattle)** (Anthropic's dependently typed, Rust-like language).
 
-🔗 Demo: http://23.95.248.26:18790
+🔗 Demo: https://ranotion.blog.do
 
 ![ranotion](https://img.shields.io/badge/backend-Rattle-191919) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 
