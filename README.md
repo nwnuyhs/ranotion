@@ -6,7 +6,7 @@
 
 🔗 Demo: https://ranotion.blog.do
 
-![ranotion](https://img.shields.io/badge/backend-Rattle-191919) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+![ranotion](https://img.shields.io/badge/backend-Rattle-191919) ![license](https://img.shields.io/badge/license-Apache--2.0-blue) [![rattle.run](https://rattle.run/badge/nwnuyhs/ranotion.svg)](https://rattle.run/nwnuyhs/ranotion)
 
 ## Features
 
